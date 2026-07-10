@@ -1,87 +1,25 @@
-# Welcome to your Expo app 👋
+# expense-tracker-app
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+This project was initialized with Expo and includes a React Native expense tracker app.
 
-## Get started
+## Getting started
 
 1. Install dependencies
-
    ```bash
    npm install
    ```
 
 2. Start the app
-
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+## Build and run
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- Android: `npm run android`
+- iOS: `npx expo run:ios`
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Notes
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
-
-## Building an APK with EAS
-
-This project is configured to build Android APKs using EAS Build.
-
-1. Install EAS CLI (if not already installed):
-
-```bash
-npm install -g eas-cli
-```
-
-2. Log in to your Expo account:
-
-```bash
-eas login
-```
-
-3. To run a production APK build (configured in `eas.json`):
-
-```bash
-npm run eas:build:android:prod
-```
-
-4. For a faster internal/dev APK build:
-
-```bash
-npm run eas:build:android:dev
-```
-
-If you prefer a fully local native build instead of EAS, run:
-
-```bash
-npx expo prebuild
-./gradlew assembleRelease  # from android/ directory (requires Android SDK)
-```
-
-Note: Building via EAS requires an Expo account and proper credentials; follow prompts when the build runs.
+- The app includes transaction history, expense tracking, and admin views.
+- EAS build configuration is available in `eas.json`.
