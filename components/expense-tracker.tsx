@@ -16,7 +16,7 @@ import { useTransactions } from "../context/transactions-context";
 import { useColorScheme } from "../hooks/use-color-scheme";
 
 const CATEGORIES = ["Snacks", "Food", "Medical", "Travel", "Other"];
-const PAYMENT_MODES = ["Cash", "Credit Card", "Debit Card", "Online", "UPI"];
+const PAYMENT_MODES = ["Cash", "Credit Card", "Debit Card", "UPI"];
 
 export default function ExpenseTracker() {
   const { banks, currentBalance, setCurrentBalance, resetBalance } = useBanks();
@@ -30,6 +30,7 @@ export default function ExpenseTracker() {
   );
   const [selectedBank, setSelectedBank] = useState<string>("");
   const [amountText, setAmountText] = useState<string>("");
+  const [customCategoryText, setCustomCategoryText] = useState<string>("");
 
   const categoryRef = useRef<View | null>(null);
   const paymentRef = useRef<View | null>(null);
@@ -148,6 +149,9 @@ export default function ExpenseTracker() {
       color: theme.text,
       padding: 12,
       borderRadius: 6,
+    },
+    customCategoryInput: {
+      marginTop: 8,
     },
     button: {
       marginTop: 12,
@@ -329,23 +333,31 @@ export default function ExpenseTracker() {
   const addExpense = () => {
     const amount = parseFloat(amountText);
     if (!amount || amount <= 0) return;
+
+    const finalCategory =
+      selectedCategory === "Other"
+        ? customCategoryText.trim() || "Other"
+        : selectedCategory;
+
     const newBalance = Math.max(0, currentBalance - amount);
     setCurrentBalance(newBalance);
     addTransaction({
       id: Date.now().toString(),
-      category: selectedCategory,
+      category: finalCategory,
       paymentMode: selectedPaymentMode,
       bank: isCardPaymentMode ? selectedBank : null,
       amount,
       timestamp: new Date(),
     });
     setAmountText("");
+    setCustomCategoryText("");
   };
 
   const reset = () => {
     resetBalance();
     clearTransactions();
     setAmountText("");
+    setCustomCategoryText("");
     setSelectedCategory(CATEGORIES[0]);
     setSelectedPaymentMode(PAYMENT_MODES[0]);
     setSelectedBank(banks[0] ?? "Other");
@@ -369,6 +381,19 @@ export default function ExpenseTracker() {
           <Text style={styles.dropdownText}>{selectedCategory} ▾</Text>
         </TouchableOpacity>
       </View>
+
+      {selectedCategory === "Other" && (
+        <>
+          <Text style={styles.label}>Custom Category</Text>
+          <TextInput
+            style={[styles.input, styles.customCategoryInput]}
+            placeholder="Enter category"
+            placeholderTextColor={theme.mutedText}
+            value={customCategoryText}
+            onChangeText={setCustomCategoryText}
+          />
+        </>
+      )}
 
       <Text style={styles.label}>Payment Mode</Text>
       <View style={styles.dropdownWrapper}>
