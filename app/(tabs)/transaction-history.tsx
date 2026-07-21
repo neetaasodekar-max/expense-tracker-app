@@ -299,6 +299,7 @@ export default function TransactionHistory() {
                     <Text style={styles.detailText}>Payment Mode: {tx.paymentMode}</Text>
                     <Text style={styles.detailText}>Bank: {tx.bank ?? "N/A"}</Text>
                     <Text style={styles.detailText}>Amount: ₹{tx.amount.toFixed(2)}</Text>
+                    <Text style={styles.detailText}>Remark: {tx.remarks ?? "N/A"}</Text>
                     <Text style={styles.detailText}>Timestamp: {tx.timestamp.toLocaleString()}</Text>
                   </View>
                 )}
