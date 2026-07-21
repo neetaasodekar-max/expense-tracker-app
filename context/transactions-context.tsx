@@ -6,6 +6,7 @@ export interface Transaction {
   amount: number;
   paymentMode: string;
   bank: string | null;
+  remarks: string | null;
   timestamp: Date;
 }
 

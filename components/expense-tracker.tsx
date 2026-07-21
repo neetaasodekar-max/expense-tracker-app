@@ -1,13 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
-    Modal,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from "react-native";
 
 import { Colors } from "../constants/theme";
@@ -30,6 +30,7 @@ export default function ExpenseTracker() {
   );
   const [selectedBank, setSelectedBank] = useState<string>("");
   const [amountText, setAmountText] = useState<string>("");
+  const [remark, setRemark] = useState<string>("");
   const [customCategoryText, setCustomCategoryText] = useState<string>("");
 
   const categoryRef = useRef<View | null>(null);
@@ -53,7 +54,8 @@ export default function ExpenseTracker() {
 
   const isCardPaymentMode =
     selectedPaymentMode === "Credit Card" ||
-    selectedPaymentMode === "Debit Card";
+    selectedPaymentMode === "Debit Card" ||
+    selectedPaymentMode === "UPI";
 
   const styles = StyleSheet.create({
     container: {
@@ -347,9 +349,11 @@ export default function ExpenseTracker() {
       paymentMode: selectedPaymentMode,
       bank: isCardPaymentMode ? selectedBank : null,
       amount,
+      remarks: remark.trim() || null,
       timestamp: new Date(),
     });
     setAmountText("");
+    setRemark("");
     setCustomCategoryText("");
   };
 
@@ -357,6 +361,7 @@ export default function ExpenseTracker() {
     resetBalance();
     clearTransactions();
     setAmountText("");
+    setRemark("");
     setCustomCategoryText("");
     setSelectedCategory(CATEGORIES[0]);
     setSelectedPaymentMode(PAYMENT_MODES[0]);
@@ -429,6 +434,15 @@ export default function ExpenseTracker() {
         placeholderTextColor={theme.mutedText}
         value={amountText}
         onChangeText={setAmountText}
+      />
+
+      <Text style={styles.label}>Remarks</Text>
+      <TextInput
+        style={[styles.input, styles.customCategoryInput]}
+        placeholder="Enter remarks"
+        placeholderTextColor={theme.mutedText}
+        value={remark}
+        onChangeText={setRemark}
       />
 
       <TouchableOpacity style={styles.button} onPress={addExpense}>
@@ -529,7 +543,11 @@ export default function ExpenseTracker() {
                     onPress={() => {
                       setSelectedPaymentMode(mode);
                       closeMenu();
-                      if (mode === "Credit Card" || mode === "Debit Card") {
+                      if (
+                        mode === "Credit Card" ||
+                        mode === "Debit Card" ||
+                        mode === "UPI"
+                      ) {
                         setSelectedBank(banks[0] ?? "Other");
                       }
                     }}

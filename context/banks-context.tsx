@@ -7,7 +7,7 @@ import React, {
 } from "react";
 
 const DEFAULT_BANKS = ["HDFC", "ICICI", "Axis", "Kotak", "SBI", "Other"];
-const DEFAULT_BALANCE = 10000;
+const DEFAULT_BALANCE = 0;
 const BANKS_STORAGE_KEY = "expense-tracker-banks";
 const BALANCE_STORAGE_KEY = "expense-tracker-balance";
 
